@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nakliyecin | Asansörlü, Marangozlu & Evden Eve Taşımacılık</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#fffbeed',
+                            100: '#fef3c7',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                            dark: '#0f172a',
+                            navy: '#1e293b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #334155 100%);
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-800 bg-slate-50 antialiased selection:bg-amber-500 selection:text-white">
+
+    <!-- TOP INFO BAR -->
+    <div class="bg-slate-900 text-slate-300 text-xs sm:text-sm py-2 px-4 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+            <div class="flex items-center gap-4 flex-wrap">
+                <span class="flex items-center gap-1.5"><i class="fa-solid fa-clock text-amber-400"></i> 7/24 Kesintisiz Hizmet</span>
+                <span class="flex items-center gap-1.5"><i class="fa-solid fa-location-dot text-amber-400"></i> Şehir İçi & Şehirler Arası Taşımacılık</span>
+                <span class="flex items-center gap-1.5"><i class="fa-solid fa-truck-ramp-box text-amber-400"></i> Ev, Ofis & Her Türlü Taşımacılık</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="tel:05353089381" class="hover:text-amber-400 font-semibold transition flex items-center gap-1.5 text-white">
+                    <i class="fa-solid fa-phone text-amber-400"></i> 0535 308 93 81
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN NAVBAR -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- LOGO -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 bg-gradient-to-tr from-amber-500 to-amber-400 rounded-xl flex items-center justify-center text-slate-900 font-bold text-2xl shadow-lg shadow-amber-500/20 group-hover:scale-105 transition">
+                        <i class="fa-solid fa-truck-ramp-box"></i>
+                    </div>
+                    <div>
+                        <span class="font-heading font-extrabold text-xl sm:text-2xl text-slate-900 tracking-tight flex items-center gap-1">
+                            NAKLİYE<span class="text-amber-500">CİN</span>
+                        </span>
+                        <p class="text-xs text-slate-500 font-medium">Asansörlü & Marangozlu Taşımacılık</p>
+                    </div>
+                </a>
+
+                <!-- DESKTOP NAV -->
+                <nav class="hidden lg:flex items-center gap-8 font-medium text-slate-700">
+                    <a href="#anasayfa" class="hover:text-amber-500 transition">Anasayfa</a>
+                    <a href="#hizmetlerimiz" class="hover:text-amber-500 transition">Hizmetlerimiz</a>
+                    <a href="#hesapla" class="hover:text-amber-500 transition">Fiyat Hesapla</a>
+                    <a href="#neden-biz" class="hover:text-amber-500 transition">Neden Biz?</a>
+                    <a href="#galeri" class="hover:text-amber-500 transition">Galeri</a>
+                    <a href="#yorumlar" class="hover:text-amber-500 transition">Yorumlar</a>
+                    <a href="#iletisim" class="hover:text-amber-500 transition">İletişim</a>
+                </nav>
+
+                <!-- HEADER ACTION BUTTONS -->
+                <div class="hidden sm:flex items-center gap-3">
+                    <a href="#hesapla" class="bg-slate-100 hover:bg-slate-200 text-slate-800 px-4 py-2.5 rounded-xl font-semibold text-sm transition">
+                        <i class="fa-solid fa-calculator text-amber-500 mr-1.5"></i> Fiyat Al
+                    </a>
+                    <a href="https://wa.me/905353089381" target="_blank" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-xl font-semibold text-sm transition shadow-md shadow-emerald-600/20 flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-lg"></i> WhatsApp Fiyat Bilgisi
+                    </a>
+                </div>
+
+                <!-- MOBILE MENU BUTTON -->
+                <button id="menu-btn" class="lg:hidden text-slate-700 hover:text-amber-500 p-2 focus:outline-none" aria-label="Menüyü Aç">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- MOBILE NAV MENU -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-3">
+            <a href="#anasayfa" class="block py-2 text-slate-700 font-medium hover:text-amber-500 border-b border-slate-100">Anasayfa</a>
+            <a href="#hizmetlerimiz" class="block py-2 text-slate-700 font-medium hover:text-amber-500 border-b border-slate-100">Hizmetlerimiz</a>
+            <a href="#hesapla" class="block py-2 text-slate-700 font-medium hover:text-amber-500 border-b border-slate-100">Fiyat Hesapla</a>
+            <a href="#neden-biz" class="block py-2 text-slate-700 font-medium hover:text-amber-500 border-b border-slate-100">Neden Biz?</a>
+            <a href="#galeri" class="block py-2 text-slate-700 font-medium hover:text-amber-500 border-b border-slate-100">Galeri</a>
+            <a href="#yorumlar" class="block py-2 text-slate-700 font-medium hover:text-amber-500 border-b border-slate-100">Yorumlar</a>
+            <a href="#iletisim" class="block py-2 text-slate-700 font-medium hover:text-amber-500">İletişim</a>
+            <div class="pt-2 flex flex-col gap-2">
+                <a href="tel:05353089381" class="w-full bg-amber-500 text-slate-900 text-center py-3 rounded-xl font-bold flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-phone"></i> Hemen Ara: 0535 308 93 81
+                </a>
+                <a href="https://wa.me/905353089381" target="_blank" class="w-full bg-emerald-600 text-white text-center py-3 rounded-xl font-bold flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> WhatsApp'tan Fiyat Bilgisi Al
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="anasayfa" class="hero-gradient text-white relative overflow-hidden py-16 lg:py-24">
+        <!-- Decorative Background Glows -->
+        <div class="absolute -top-24 -left-24 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Hero Text -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-400 text-xs sm:text-sm font-semibold">
+                        <i class="fa-solid fa-star text-amber-400"></i> 20 Yıllık Tecrübe • 7/24 Kesintisiz Hizmet
+                    </div>
+
+                    <h1 class="font-heading text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight">
+                        Şehir İçi & Şehirler Arası <br class="hidden sm:inline">
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500">Ev, Ofis ve Her Türlü Taşıma!</span>
+                    </h1>
+
+                    <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Kendi **mobil yük asansörümüz**, uzman **marangoz ustamız** ve tecrübeli **taşıma elemanı** kadromuz ile 20 yıldır ev eşyası, ofis, büro ve her türlü yükünüzü güvenle taşıyoruz.
+                    </p>
+
+                    <!-- Feature Badges Grid -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 max-w-xl mx-auto lg:mx-0 text-left">
+                        <div class="bg-slate-800/80 p-3 rounded-xl border border-slate-700 flex items-center gap-2.5">
+                            <i class="fa-solid fa-elevator text-amber-400 text-xl"></i>
+                            <span class="text-xs font-semibold leading-tight text-slate-200">Mobil Yük Asansörü</span>
+                        </div>
+                        <div class="bg-slate-800/80 p-3 rounded-xl border border-slate-700 flex items-center gap-2.5">
+                            <i class="fa-solid fa-screwdriver-wrench text-amber-400 text-xl"></i>
+                            <span class="text-xs font-semibold leading-tight text-slate-200">Usta Marangoz Temini</span>
+                        </div>
+                        <div class="bg-slate-800/80 p-3 rounded-xl border border-slate-700 flex items-center gap-2.5">
+                            <i class="fa-solid fa-users text-amber-400 text-xl"></i>
+                            <span class="text-xs font-semibold leading-tight text-slate-200">Deneyimli Elemanlar</span>
+                        </div>
+                        <div class="bg-slate-800/80 p-3 rounded-xl border border-slate-700 flex items-center gap-2.5">
+                            <i class="fa-solid fa-building text-amber-400 text-xl"></i>
+                            <span class="text-xs font-semibold leading-tight text-slate-200">Ev, Ofis & Büro Taşımacılığı</span>
+                        </div>
+                    </div>
+
+                    <!-- Call To Action Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                        <a href="tel:05353089381" class="w-full sm:w-auto bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold px-8 py-4 rounded-2xl shadow-lg shadow-amber-500/25 transition-all text-center flex items-center justify-center gap-3 group">
+                            <i class="fa-solid fa-phone text-lg group-hover:rotate-12 transition"></i>
+                            <span>Hemen Ara: 0535 308 93 81</span>
+                        </a>
+                        <a href="https://wa.me/905353089381?text=Merhaba,%20taşınma%20fiyatı%20bilgisi%20almak%20istiyorum." target="_blank" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-8 py-4 rounded-2xl transition text-center flex items-center justify-center gap-2 shadow-lg">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>WhatsApp'tan Fiyat Bilgisi Al</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Hero Quick Form -->
+                <div class="lg:col-span-5">
+                    <div class="glass-card p-6 sm:p-8 rounded-3xl border border-white/20 shadow-2xl text-slate-900">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-600 flex items-center justify-center font-bold">
+                                <i class="fa-solid fa-bolt text-lg"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-heading font-bold text-xl">Hızlı Teklif İsteyin</h3>
+                                <p class="text-xs text-slate-500">Formu doldurun, 5 dakika içinde arayalım</p>
+                            </div>
+                        </div>
+
+                        <form id="hero-quick-form" onsubmit="handleQuickForm(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Adınız Soyadınız</label>
+                                <input type="text" id="hero-name" required placeholder="Ahmet Yılmaz" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500 bg-white text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Telefon Numaranız</label>
+                                <input type="tel" id="hero-phone" required placeholder="05XX XXX XX XX" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500 bg-white text-sm">
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Nereden?</label>
+                                    <input type="text" id="hero-from" required placeholder="İl / İlçe" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500 bg-white text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Nereye?</label>
+                                    <input type="text" id="hero-to" required placeholder="İl / İlçe" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500 bg-white text-sm">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Hizmet Türü</label>
+                                <select id="hero-service" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500 bg-white text-sm">
+                                    <option>Evden Eve Komple Taşımacılık</option>
+                                    <option>Sadece Yük Asansörü Kiralama</option>
+                                    <option>Taşıma Elemanı Temini</option>
+                                    <option>Marangozlu Taşımacılık</option>
+                                    <option>Ofis & Büro Taşıma</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold py-3.5 rounded-xl transition shadow-md flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-paper-plane"></i> Ücretsiz Teklif Al
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUST METRICS -->
+    <section class="bg-white py-10 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-slate-100">
+                <div class="p-2">
+                    <span class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900">20 Yıl</span>
+                    <p class="text-sm font-medium text-slate-500 mt-1">Sektörel Tecrübe</p>
+                </div>
+                <div class="p-2 pt-6 md:pt-2">
+                    <span class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900">7/24</span>
+                    <p class="text-sm font-medium text-slate-500 mt-1">Kesintisiz Hizmet</p>
+                </div>
+                <div class="p-2 pt-6 md:pt-2">
+                    <span class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900">%100</span>
+                    <p class="text-sm font-medium text-slate-500 mt-1">Müşteri Memnuniyeti</p>
+                </div>
+                <div class="p-2 pt-6 md:pt-2">
+                    <span class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900">Yük Asansörü</span>
+                    <p class="text-sm font-medium text-slate-500 mt-1">Kendi Mobil Asansörümüz</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="hizmetlerimiz" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-amber-600 font-bold text-sm tracking-wider uppercase bg-amber-100 px-3 py-1 rounded-full">Uzmanlık Alanlarımız</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3">Ev, Ofis ve Her Türlü Taşıma Hizmetleri</h2>
+                <p class="text-slate-600 mt-4">20 yıllık tecrübemiz, kendi yük asansörümüz, usta marangozumuz ve pratik taşıma elemanlarımız ile 7/24 hizmetinizdeyiz.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Service 1: Evden Eve Taşıma -->
+                <div class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl transition border border-slate-100 group flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-amber-500/10 text-amber-600 flex items-center justify-center text-2xl font-bold mb-6 group-hover:bg-amber-500 group-hover:text-slate-900 transition duration-300">
+                            <i class="fa-solid fa-house-chimney-crack"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-slate-900 mb-3">Evden Eve Taşımacılık</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                            Tüm ev eşyalarınız özel korumalı ambalajlarla paketlenir, çizilme ve hasar riski olmadan yeni adresinize özenle nakledilir.
+                        </p>
+                    </div>
+                    <ul class="text-xs font-semibold text-slate-500 space-y-2 border-t border-slate-100 pt-4">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Şehir İçi ve Şehirler Arası</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Özel Ambalaj ve Paketleme</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Kapalı Kasa Temiz Araçlar</li>
+                    </ul>
+                </div>
+
+                <!-- Service 2: Yük Asansörü -->
+                <div class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl transition border border-amber-200 ring-2 ring-amber-500/10 group flex flex-col justify-between relative overflow-hidden">
+                    <span class="absolute top-4 right-4 bg-amber-500 text-slate-900 text-[10px] font-extrabold px-2.5 py-1 rounded-full uppercase">Kendi Aracımız</span>
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-amber-500 text-slate-900 flex items-center justify-center text-2xl font-bold mb-6 transition duration-300">
+                            <i class="fa-solid fa-elevator"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-slate-900 mb-3">Yük & Mobil Asansör Hizmeti</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                            Bina içi merdivenlerle uğraşmadan, yüksek katlardaki eşyalarınızı dış cepheye kurduğumuz kendi mobil yük asansörümüz ile hızlıca indirip yüklüyoruz.
+                        </p>
+                    </div>
+                    <ul class="text-xs font-semibold text-slate-500 space-y-2 border-t border-slate-100 pt-4">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Mobil Dış Cephe Yük Asansörü</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Bina İçi Hasarları Önler</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Hızlı ve Güvenli Taşınma</li>
+                    </ul>
+                </div>
+
+                <!-- Service 3: Marangoz Temini -->
+                <div class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl transition border border-slate-100 group flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-amber-500/10 text-amber-600 flex items-center justify-center text-2xl font-bold mb-6 group-hover:bg-amber-500 group-hover:text-slate-900 transition duration-300">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-slate-900 mb-3">Marangoz Temini</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                            Gardırop, konsol, ünite ve yatak odası takımlarınız için işinde tecrübeli marangoz ustamız söküm ve yeni adresinizde montaj işlemlerini eksiksiz yapar.
+                        </p>
+                    </div>
+                    <ul class="text-xs font-semibold text-slate-500 space-y-2 border-t border-slate-100 pt-4">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Mobilya De-montaj ve Montaj</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Beyaz Eşya Kurulum Desteği</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Tecrübeli Marangoz Usta Kadrosu</li>
+                    </ul>
+                </div>
+
+                <!-- Service 4: Ofis ve Büro Taşıma -->
+                <div class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl transition border border-slate-100 group flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-amber-500/10 text-amber-600 flex items-center justify-center text-2xl font-bold mb-6 group-hover:bg-amber-500 group-hover:text-slate-900 transition duration-300">
+                            <i class="fa-solid fa-briefcase"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-slate-900 mb-3">Ofis, Büro & Kurumsal Taşıma</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                            İş yerleriniz, ofis masa ve arşivleriniz, çalışma alanlarınız aksamadan titizlikle ve planlı şekilde yeni lokasyonunuza taşınır.
+                        </p>
+                    </div>
+                    <ul class="text-xs font-semibold text-slate-500 space-y-2 border-t border-slate-100 pt-4">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Ofis Mobilyaları Söküm-Montaj</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Evrak ve Arşiv Taşıma</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Mesai Dışı / Hafta Sonu Desteği</li>
+                    </ul>
+                </div>
+
+                <!-- Service 5: Şehir İçi ve Şehirler Arası -->
+                <div class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl transition border border-slate-100 group flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-amber-500/10 text-amber-600 flex items-center justify-center text-2xl font-bold mb-6 group-hover:bg-amber-500 group-hover:text-slate-900 transition duration-300">
+                            <i class="fa-solid fa-route"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-slate-900 mb-3">Şehir İçi & Şehirler Arası Nakliyat</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                            Tüm şehir içi ilçelere ve Türkiye genelindeki tüm illere kapalı kasa araçlarımızla her türlü nakliye ve taşıma olanağı.
+                        </p>
+                    </div>
+                    <ul class="text-xs font-semibold text-slate-500 space-y-2 border-t border-slate-100 pt-4">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Şehir İçi Hızlı Taşımacılık</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Şehirler Arası Güvenli Nakliye</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Zamanında Teslimat Sözü</li>
+                    </ul>
+                </div>
+
+                <!-- Service 6: Eleman Temini & Parça Taşıma -->
+                <div class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl transition border border-slate-100 group flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-amber-500/10 text-amber-600 flex items-center justify-center text-2xl font-bold mb-6 group-hover:bg-amber-500 group-hover:text-slate-900 transition duration-300">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-slate-900 mb-3">Eleman Temini & Parça Eşya</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                            Kendi aracınız için tecrübeli taşıma elemanı desteği veya tek parça eşya, koltuk, beyaz eşya yük taşımaları için pratik çözümler.
+                        </p>
+                    </div>
+                    <ul class="text-xs font-semibold text-slate-500 space-y-2 border-t border-slate-100 pt-4">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Tecrübeli Taşıma Elemanı Temini</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Parça Eşya & Yük Taşımacılığı</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Uygun ve Ekonomik Fiyatlar</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICE CALCULATOR SECTION -->
+    <section id="hesapla" class="py-20 bg-slate-900 text-white relative">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-amber-400 font-bold text-sm tracking-wider uppercase bg-amber-400/10 px-3 py-1 rounded-full border border-amber-400/20">Şeffaf Fiyatlandırma</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold mt-3">Tahmini Taşıma Ücretini Hesaplayın</h2>
+                <p class="text-slate-400 mt-2 text-sm">Eşya durumunuzu seçerek tahmini taşıma bütçenizi öğrenebilir, doğrudan WhatsApp'tan kesin fiyat alabilirsiniz.</p>
+            </div>
+
+            <div class="bg-slate-800 rounded-3xl p-6 sm:p-10 border border-slate-700 shadow-2xl">
+                <form id="calc-form" onchange="calculatePrice()" class="space-y-8">
+                    
+                    <!-- Step 1: House Size -->
+                    <div>
+                        <label class="block text-sm font-bold text-amber-400 mb-3 uppercase tracking-wider">1. Oda / Eşya Durumu</label>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            <label class="calc-radio cursor-pointer">
+                                <input type="radio" name="room" value="1+1" checked class="peer hidden">
+                                <div class="p-4 rounded-2xl bg-slate-700/60 border border-slate-600 peer-checked:border-amber-400 peer-checked:bg-amber-500/20 text-center transition">
+                                    <span class="font-bold block text-lg">1+1</span>
+                                    <span class="text-xs text-slate-400">10.000 - 15.000 TL</span>
+                                </div>
+                            </label>
+                            <label class="calc-radio cursor-pointer">
+                                <input type="radio" name="room" value="2+1" class="peer hidden">
+                                <div class="p-4 rounded-2xl bg-slate-700/60 border border-slate-600 peer-checked:border-amber-400 peer-checked:bg-amber-500/20 text-center transition">
+                                    <span class="font-bold block text-lg">2+1</span>
+                                    <span class="text-xs text-slate-400">13.000 - 17.000 TL</span>
+                                </div>
+                            </label>
+                            <label class="calc-radio cursor-pointer">
+                                <input type="radio" name="room" value="3+1" class="peer hidden">
+                                <div class="p-4 rounded-2xl bg-slate-700/60 border border-slate-600 peer-checked:border-amber-400 peer-checked:bg-amber-500/20 text-center transition">
+                                    <span class="font-bold block text-lg">3+1</span>
+                                    <span class="text-xs text-slate-400">17.000 - 25.000 TL</span>
+                                </div>
+                            </label>
+                            <label class="calc-radio cursor-pointer">
+                                <input type="radio" name="room" value="4+1" class="peer hidden">
+                                <div class="p-4 rounded-2xl bg-slate-700/60 border border-slate-600 peer-checked:border-amber-400 peer-checked:bg-amber-500/20 text-center transition">
+                                    <span class="font-bold block text-lg">4+1+</span>
+                                    <span class="text-xs text-slate-400">Büyük Ev / Villa</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Floors -->
+                    <div class="grid sm:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-bold text-amber-400 mb-2 uppercase tracking-wider">2. Mevcut Kat (Yükleme)</label>
+                            <select id="floor-from" class="w-full bg-slate-700/80 border border-slate-600 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-amber-400">
+                                <option value="0">Giriş / Müstakil / 1. Kat</option>
+                                <option value="2">2 - 4. Kat Arası</option>
+                                <option value="5">5 - 8. Kat Arası</option>
+                                <option value="9">9. Kat ve Üzeri</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-amber-400 mb-2 uppercase tracking-wider">3. Hedef Kat (Boşaltma)</label>
+                            <select id="floor-to" class="w-full bg-slate-700/80 border border-slate-600 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-amber-400">
+                                <option value="0">Giriş / Müstakil / 1. Kat</option>
+                                <option value="2">2 - 4. Kat Arası</option>
+                                <option value="5">5 - 8. Kat Arası</option>
+                                <option value="9">9. Kat ve Üzeri</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Extra Services Checkboxes -->
+                    <div>
+                        <label class="block text-sm font-bold text-amber-400 mb-3 uppercase tracking-wider">4. Ekstra Hizmet Seçenekleri</label>
+                        <div class="grid sm:grid-cols-3 gap-4">
+                            <label class="flex items-center p-3.5 bg-slate-700/50 rounded-xl border border-slate-600 cursor-pointer hover:bg-slate-700">
+                                <input type="checkbox" id="service-elevator" checked class="w-5 h-5 accent-amber-500 rounded">
+                                <span class="ml-3 text-sm font-semibold">Mobil Yük Asansörü</span>
+                            </label>
+                            <label class="flex items-center p-3.5 bg-slate-700/50 rounded-xl border border-slate-600 cursor-pointer hover:bg-slate-700">
+                                <input type="checkbox" id="service-carpenter" checked class="w-5 h-5 accent-amber-500 rounded">
+                                <span class="ml-3 text-sm font-semibold">Usta Marangoz Hizmeti</span>
+                            </label>
+                            <label class="flex items-center p-3.5 bg-slate-700/50 rounded-xl border border-slate-600 cursor-pointer hover:bg-slate-700">
+                                <input type="checkbox" id="service-packing" checked class="w-5 h-5 accent-amber-500 rounded">
+                                <span class="ml-3 text-sm font-semibold">A'dan Z'ye Ambalajlama</span>
+                            </label>
+                        </div>
+                    </div>
+
+                </form>
+
+                <!-- Calculation Result Area -->
+                <div class="mt-8 pt-8 border-t border-slate-700 flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div>
+                        <span class="text-xs uppercase text-slate-400 font-bold tracking-wider">Ortalama Tahmini Bütçe</span>
+                        <div class="text-3xl sm:text-4xl font-extrabold text-amber-400 mt-1" id="calculated-price">
+                            10.000 ₺ - 15.000 ₺
+                        </div>
+                        <p class="text-xs text-slate-400 mt-1">* Şehir içi / şehirler arası mesafeye göre WhatsApp'tan anında net fiyat alabilirsiniz.</p>
+                    </div>
+
+                    <button onclick="sendCalculatedWhatsApp()" class="w-full md:w-auto bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-8 py-4 rounded-2xl shadow-lg transition flex items-center justify-center gap-3">
+                        <i class="fa-brands fa-whatsapp text-2xl"></i>
+                        <span>WhatsApp'tan Net Fiyat Bilgisi Al</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section id="neden-biz" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                
+                <div class="space-y-6">
+                    <span class="text-amber-600 font-bold text-sm tracking-wider uppercase bg-amber-100 px-3 py-1 rounded-full">Neden Nakliyecin?</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
+                        20 Yıllık Deneyimle Her Türlü Eşyanızı Güvenle Taşıyoruz
+                    </h2>
+                    <p class="text-slate-600 leading-relaxed">
+                        Ev eşyası, ofis, büro veya parça yük fark etmeksizin 20 yıllık tecrübemizle hizmet sunuyoruz. Kendi **mobil yük asansörümüz**, **marangoz ustalarımız** ve **deneyimli taşıma elemanlarımızla** 7/24 yanınızdayız.
+                    </p>
+
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-600 flex items-center justify-center font-bold text-xl shrink-0">
+                                <i class="fa-solid fa-truck-monster"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-lg">Kendi Mobil Yük Asansörümüz</h4>
+                                <p class="text-slate-600 text-sm mt-0.5">Dış cepheye kurulan mobil yük asansörümüz ile eşyalarınız yüksek katlara hasarsız çıkarılır.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-600 flex items-center justify-center font-bold text-xl shrink-0">
+                                <i class="fa-solid fa-hammer"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-lg">Usta Marangoz Hizmeti</h4>
+                                <p class="text-slate-600 text-sm mt-0.5">Gardırop ve mobilyalarınızın söküm ve yeniden montaj işlemleri usta marangozumuz tarafından yapılır.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-600 flex items-center justify-center font-bold text-xl shrink-0">
+                                <i class="fa-solid fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-lg">7/24 Kesintisiz Hizmet & Eleman Temini</h4>
+                                <p class="text-slate-600 text-sm mt-0.5">Dilediğiniz gün ve saatte pratik taşıma elemanı desteği ve kesintisiz nakliye hizmeti.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right visual showcase -->
+                <div class="relative">
+                    <div class="rounded-3xl overflow-hidden shadow-2xl bg-slate-800 text-white p-8 relative">
+                        <div class="absolute top-0 right-0 p-8 text-amber-500 opacity-10">
+                            <i class="fa-solid fa-truck-moving text-9xl"></i>
+                        </div>
+                        <h3 class="font-heading font-extrabold text-2xl mb-4 text-amber-400">Taşınma Süreci Nasıl İlerler?</h3>
+                        <ol class="space-y-6 relative border-l-2 border-amber-500/30 ml-3 pl-6">
+                            <li class="relative">
+                                <span class="absolute -left-[31px] top-0 w-6 h-6 rounded-full bg-amber-500 text-slate-900 font-bold text-xs flex items-center justify-center">1</span>
+                                <h5 class="font-bold text-white text-sm">Ekspertiz ve Planlama</h5>
+                                <p class="text-slate-400 text-xs mt-1">Eşyalarınızın durumu ve asansör kurulum alanı değerlendirilir.</p>
+                            </li>
+                            <li class="relative">
+                                <span class="absolute -left-[31px] top-0 w-6 h-6 rounded-full bg-amber-500 text-slate-900 font-bold text-xs flex items-center justify-center">2</span>
+                                <h5 class="font-bold text-white text-sm">Söküm & Ambalajlama</h5>
+                                <p class="text-slate-400 text-xs mt-1">Marangozumuz mobilyaları söker, ekip eşyaları hijyenik malzemeyle paketler.</p>
+                            </li>
+                            <li class="relative">
+                                <span class="absolute -left-[31px] top-0 w-6 h-6 rounded-full bg-amber-500 text-slate-900 font-bold text-xs flex items-center justify-center">3</span>
+                                <h5 class="font-bold text-white text-sm">Asansörlü Yükleme & Nakil</h5>
+                                <p class="text-slate-400 text-xs mt-1">Mobil asansör ile balkondan/pencereden araca çiziksiz indirme yapılır.</p>
+                            </li>
+                            <li class="relative">
+                                <span class="absolute -left-[31px] top-0 w-6 h-6 rounded-full bg-amber-500 text-slate-900 font-bold text-xs flex items-center justify-center">4</span>
+                                <h5 class="font-bold text-white text-sm">Kurulum ve Teslimat</h5>
+                                <p class="text-slate-400 text-xs mt-1">Yeni evinizde montaj tamamlanır, eşyalarınız istediğiniz odalara dizilir.</p>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section id="galeri" class="py-20 bg-slate-50 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-amber-600 font-bold text-sm tracking-wider uppercase bg-amber-100 px-3 py-1 rounded-full">Saha Görsellerimiz</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3">Çalışmalarımızdan Kareler</h2>
+                <p class="text-slate-600 mt-2 text-sm">Yük asansörümüz, ambalajlama standartlarımız ve araç filomuzdan görüntüler.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Gallery Item 1 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition border border-slate-200 group">
+                    <div class="h-56 bg-slate-800 relative flex items-center justify-center overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent z-10 opacity-70"></div>
+                        <i class="fa-solid fa-elevator text-6xl text-amber-500/40 group-hover:scale-110 transition duration-500"></i>
+                        <span class="absolute bottom-4 left-4 z-20 font-bold text-white text-sm">25 Metre Mobil Yük Asansörümüz</span>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-xs text-slate-500">Yüksek katlarda çiziksiz ve hızlı eşya indirme & bindirme teknolojisi.</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 2 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition border border-slate-200 group">
+                    <div class="h-56 bg-slate-800 relative flex items-center justify-center overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent z-10 opacity-70"></div>
+                        <i class="fa-solid fa-screwdriver-wrench text-6xl text-amber-500/40 group-hover:scale-110 transition duration-500"></i>
+                        <span class="absolute bottom-4 left-4 z-20 font-bold text-white text-sm">Özenli Marangozluk Hizmeti</span>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-xs text-slate-500">Gardırop ve ağır mobilyaların hassasiyetle sökülmesi ve tekrar kurulması.</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 3 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition border border-slate-200 group">
+                    <div class="h-56 bg-slate-800 relative flex items-center justify-center overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent z-10 opacity-70"></div>
+                        <i class="fa-solid fa-box-archive text-6xl text-amber-500/40 group-hover:scale-110 transition duration-500"></i>
+                        <span class="absolute bottom-4 left-4 z-20 font-bold text-white text-sm">Havalı Balonlu Patpat Ambalaj</span>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-xs text-slate-500">Koltuk, mobilya ve beyaz eşyaların darbelere karşı katmanlı sarılması.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEWS SECTION -->
+    <section id="yorumlar" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-amber-600 font-bold text-sm tracking-wider uppercase bg-amber-100 px-3 py-1 rounded-full">Gerçek Deneyimler</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3">Müşterilerimiz Ne Diyor?</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="bg-slate-50 p-6 rounded-3xl border border-slate-200 space-y-4">
+                    <div class="flex text-amber-400 gap-1 text-sm">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-slate-700 text-sm leading-relaxed">
+                        "7. kattaki evimizden taşındık. Kendi getirdikleri yük asansörü sayesinde 2 saatte tüm eşya aşağı indi. Marangoz usta gardırobu sıfır hatayla kurdu. Çok memnun kaldık."
+                    </p>
+                    <div class="pt-2 border-t border-slate-200 flex items-center justify-between text-xs">
+                        <span class="font-bold text-slate-900">Mehmet K.</span>
+                        <span class="text-slate-400">Evden Eve Taşınma</span>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-slate-50 p-6 rounded-3xl border border-slate-200 space-y-4">
+                    <div class="flex text-amber-400 gap-1 text-sm">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-slate-700 text-sm leading-relaxed">
+                        "Kendi aracımız vardı ancak yükleme için 3 tane tecrübeli eleman temin ettik. Gelen arkadaşlar çok saygılı ve hızlıydı. Hiçbir eşyamıza zarar gelmedi."
+                    </p>
+                    <div class="pt-2 border-t border-slate-200 flex items-center justify-between text-xs">
+                        <span class="font-bold text-slate-900">Selin T.</span>
+                        <span class="text-slate-400">Eleman Temini</span>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-slate-50 p-6 rounded-3xl border border-slate-200 space-y-4">
+                    <div class="flex text-amber-400 gap-1 text-sm">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-slate-700 text-sm leading-relaxed">
+                        "Fiyat teklifi neyse onu aldılar, sonradan sürpriz ek ücret çıkarmadılar. Asansörlü taşıma kesinlikle zamandan büyük tasarruf sağlatıyor. Tavsiye ederim."
+                    </p>
+                    <div class="pt-2 border-t border-slate-200 flex items-center justify-between text-xs">
+                        <span class="font-bold text-slate-900">Gökhan A.</span>
+                        <span class="text-slate-400">Asansörlü Nakliye</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="iletisim" class="py-20 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12">
+                
+                <!-- Contact Info -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-amber-400 font-bold text-sm tracking-wider uppercase bg-amber-400/10 px-3 py-1 rounded-full border border-amber-400/20">Bize Ulaşın</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-extrabold">İletişime Geçin, Hemen Fiyat Alın</h2>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Taşınma gününüzü planlamak, yük asansörü kiralamak veya marangozlu taşıma hizmeti detayları için 7/24 bizi arayabilirsiniz.
+                    </p>
+
+                    <div class="space-y-4 pt-4">
+                        <a href="tel:05353089381" class="flex items-center gap-4 p-4 rounded-2xl bg-slate-800 hover:bg-slate-750 border border-slate-700 transition">
+                            <div class="w-12 h-12 rounded-xl bg-amber-500 text-slate-900 flex items-center justify-center text-xl font-bold">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs text-slate-400 block font-semibold uppercase">Telefon Numaramız</span>
+                                <span class="text-lg font-bold text-white">0535 308 93 81</span>
+                            </div>
+                        </a>
+
+                        <a href="https://wa.me/905353089381" target="_blank" class="flex items-center gap-4 p-4 rounded-2xl bg-slate-800 hover:bg-slate-750 border border-slate-700 transition">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-500 text-white flex items-center justify-center text-2xl font-bold">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs text-slate-400 block font-semibold uppercase">WhatsApp Hattımız</span>
+                                <span class="text-lg font-bold text-white">0535 308 93 81</span>
+                            </div>
+                        </a>
+
+                        <div class="flex items-center gap-4 p-4 rounded-2xl bg-slate-800 border border-slate-700">
+                            <div class="w-12 h-12 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-xl font-bold">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs text-slate-400 block font-semibold uppercase">Merkez Adresimiz</span>
+                                <span class="text-sm font-semibold text-white">Atatürk Mah. Nakliyeciler Cad. No:12 / İstanbul</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detailed Contact Form -->
+                <div class="lg:col-span-7 bg-slate-800 p-8 rounded-3xl border border-slate-700">
+                    <h3 class="font-heading font-bold text-2xl mb-6 text-white">Detaylı Teklif Formu</h3>
+                    <form id="main-contact-form" onsubmit="handleMainForm(event)" class="space-y-4">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Ad Soyad</label>
+                                <input type="text" id="contact-name" required placeholder="Adınız Soyadınız" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-amber-400">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Telefon</label>
+                                <input type="tel" id="contact-phone" required placeholder="05XX XXX XX XX" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-amber-400">
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Taşınacak İl / İlçe (Nereden)</label>
+                                <input type="text" id="contact-from" required placeholder="Örn: Kadıköy / İstanbul" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-amber-400">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Varış İli / İlçesi (Nereye)</label>
+                                <input type="text" id="contact-to" required placeholder="Örn: Nilüfer / Bursa" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-amber-400">
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Taşınma Tarihi</label>
+                                <input type="date" id="contact-date" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-amber-400">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 uppercase mb-1">İhtiyaç Duyulan Hizmetler</label>
+                                <select id="contact-services" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-amber-400">
+                                    <option>Asansörlü + Marangozlu Komple Taşınma</option>
+                                    <option>Sadece Yük Asansörü</option>
+                                    <option>Taşıma Elemanı Temini</option>
+                                    <option>Parça Eşya Taşınması</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Ek Notlar / Eşya Detayı</label>
+                            <textarea id="contact-message" rows="3" placeholder="Örn: 3. kattan 5. kata taşınacak, gardırop sökülecek." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-amber-400"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold py-4 rounded-xl transition shadow-lg flex items-center justify-center gap-2 text-base">
+                            <i class="fa-solid fa-paper-plane"></i> Teklif Talebini Gönder
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 text-slate-400 text-xs py-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-2">
+                <span class="font-bold text-white text-sm">NAKLİYECİN</span>
+                <span>© 2026 Tüm Hakları Saklıdır.</span>
+            </div>
+            <div class="flex gap-6">
+                <a href="#anasayfa" class="hover:text-amber-400 transition">Anasayfa</a>
+                <a href="#hizmetlerimiz" class="hover:text-amber-400 transition">Hizmetlerimiz</a>
+                <a href="#hesapla" class="hover:text-amber-400 transition">Fiyat Hesapla</a>
+                <a href="#iletisim" class="hover:text-amber-400 transition">İletişim</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING ACTION BUTTONS (MOBILE OPTIMIZED) -->
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col gap-3">
+        <!-- Phone Call Floating -->
+        <a href="tel:05353089381" class="w-14 h-14 bg-amber-500 text-slate-900 rounded-full flex items-center justify-center text-2xl shadow-xl hover:scale-110 transition active:scale-95" title="Hemen Ara">
+            <i class="fa-solid fa-phone"></i>
+        </a>
+        <!-- WhatsApp Floating -->
+        <a href="https://wa.me/905353089381" target="_blank" class="w-14 h-14 bg-emerald-500 text-white rounded-full flex items-center justify-center text-3xl shadow-xl hover:scale-110 transition active:scale-95 animate-bounce" title="WhatsApp ile İletişim">
+            <i class="fa-brands fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- CUSTOM TOAST NOTIFICATION -->
+    <div id="toast-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm hidden px-4">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl text-center space-y-4">
+            <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-3xl mx-auto">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h3 class="font-heading font-extrabold text-xl text-slate-900">Talebiniz Alındı!</h3>
+            <p id="toast-message" class="text-slate-600 text-sm leading-relaxed">
+                Teklif talebiniz ekibimize ulaştı. En kısa sürede sizinle iletişime geçeceğiz.
+            </p>
+            <button onclick="closeToast()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-xl transition">
+                Tamam
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle logic
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on click link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Interactive Price Calculation Engine
+        function calculatePrice() {
+            const selectedRoom = document.querySelector('input[name="room"]:checked').value;
+            const floorFrom = parseInt(document.getElementById('floor-from').value);
+            const floorTo = parseInt(document.getElementById('floor-to').value);
+            const hasElevator = document.getElementById('service-elevator').checked;
+            const hasCarpenter = document.getElementById('service-carpenter').checked;
+            const hasPacking = document.getElementById('service-packing').checked;
+
+            let baseMin = 10000;
+            let baseMax = 15000;
+
+            // Specified Price Ranges
+            if (selectedRoom === '2+1') { baseMin = 13000; baseMax = 17000; }
+            else if (selectedRoom === '3+1') { baseMin = 17000; baseMax = 25000; }
+            else if (selectedRoom === '4+1') { baseMin = 25000; baseMax = 35000; }
+
+            // Floor additions
+            baseMin += (floorFrom + floorTo) * 300;
+            baseMax += (floorFrom + floorTo) * 500;
+
+            // Service extras
+            if (hasElevator) { baseMin += 1000; baseMax += 1500; }
+            if (hasCarpenter) { baseMin += 1000; baseMax += 1500; }
+            if (hasPacking) { baseMin += 1000; baseMax += 1500; }
+
+            const formattedMin = baseMin.toLocaleString('tr-TR');
+            const formattedMax = baseMax.toLocaleString('tr-TR');
+
+            document.getElementById('calculated-price').innerText = `${formattedMin} ₺ - ${formattedMax} ₺`;
+        }
+
+        // Send calculated option direct to WhatsApp
+        function sendCalculatedWhatsApp() {
+            const selectedRoom = document.querySelector('input[name="room"]:checked').value;
+            const priceText = document.getElementById('calculated-price').innerText;
+            const hasElevator = document.getElementById('service-elevator').checked ? 'Evet' : 'Hayır';
+            const hasCarpenter = document.getElementById('service-carpenter').checked ? 'Evet' : 'Hayır';
+
+            const message = `Merhaba Nakliyecin! Sitenizden nakliye fiyatı almak istiyorum:%0A` +
+                `- Eşya/Daire Tipi: ${selectedRoom}%0A` +
+                `- Yük Asansörü: ${hasElevator}%0A` +
+                `- Marangoz Hizmeti: ${hasCarpenter}%0A` +
+                `- Tahmini Hesaplanan Tutar: ${priceText}%0A` +
+                `Şehir içi / şehirler arası detayları ve net fiyat bilgisi alabilir miyim?`;
+
+            window.open(`https://wa.me/905353089381?text=${message}`, '_blank');
+        }
+
+        // Form Handlers
+        function handleQuickForm(e) {
+            e.preventDefault();
+            const name = document.getElementById('hero-name').value;
+            const phone = document.getElementById('hero-phone').value;
+            const from = document.getElementById('hero-from').value;
+            const to = document.getElementById('hero-to').value;
+
+            showToast(`Sayın ${name}, ${from} -> ${to} nakliye talebiniz alındı! Telefon numaranız (${phone}) üzerinden 7/24 hizmet ekibimiz en kısa sürede size dönüş yapacaktır.`);
+            document.getElementById('hero-quick-form').reset();
+        }
+
+        function handleMainForm(e) {
+            e.preventDefault();
+            const name = document.getElementById('contact-name').value;
+            showToast(`Teşekkürler ${name}! Detaylı ev, ofis, marangoz ve asansörlü taşıma talebiniz bize ulaştı. Sizinle iletişime geçeceğiz.`);
+            document.getElementById('main-contact-form').reset();
+        }
+
+        // Custom Toast Dialog
+        function showToast(msg) {
+            document.getElementById('toast-message').innerText = msg;
+            document.getElementById('toast-modal').classList.remove('hidden');
+        }
+
+        function closeToast() {
+            document.getElementById('toast-modal').classList.add('hidden');
+        }
+
+        // Initial calculation call
+        calculatePrice();
+    </script>
+</body>
+</html>
